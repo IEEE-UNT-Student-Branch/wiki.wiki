@@ -40,6 +40,7 @@ mkdir db && sudo chown -R mongodb:mongodb db
 sudo service mongod restart
 sudo chmod 777 /var/log/mongodb/mongod.log
 sudo chmod 777 db
+mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
 # Configure Firewall
