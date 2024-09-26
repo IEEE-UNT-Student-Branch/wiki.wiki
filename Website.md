@@ -28,6 +28,7 @@ curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \
    --dearmor
 echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
 nvm install 16.20.2
+source ~/.bashrc
 nvm use 16.20.2
 sudo apt install pm2 nginx certbot python3-certbot-nginx mongodb-org
 ```
