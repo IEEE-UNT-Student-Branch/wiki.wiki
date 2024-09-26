@@ -30,6 +30,8 @@ source ~/.bashrc
 nvm use 16.20.2
 npm i -g pm2
 sudo apt install -y nginx certbot python3-certbot-nginx mongodb-org
+sudo systemctl start mongod
+sudo reboot
 ```
 
 #### Setup Server
