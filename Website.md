@@ -15,9 +15,7 @@
 | MongoDB | `mongodb-org` | `v16.20.2` |
 
 
-#### Install dependencies
-
-Install everything
+#### Install Dependencies
 
 ```sh
 sudo apt-get install -y gnupg curl
@@ -32,4 +30,23 @@ source ~/.bashrc
 nvm use 16.20.2
 npm i -g pm2
 sudo apt install -y nginx certbot python3-certbot-nginx mongodb-org
+```
+
+#### Setup Server
+
+```sh
+sudo mkdir -p /home/HKN && sudo chmown $USER /home/HKN && cd /home/HKN
+mkdir db && sudo chown -R mongodb:mongodb db
+sudo service mongod restart
+sudo chmod 777 /var/log/mongodb/mongod.log
+sudo chmod 777 <db_dir>
+git clone git@github.com:IEEE-UNT-Student-Branch/website.git
+
+# Configure Firewall
+sudo apt install nginx
+sudo ufw enable
+sudo ufw allow 'Nginx HTTP'
+sudo ufw allow 'Nginx HTTPS'
+
+
 ```
