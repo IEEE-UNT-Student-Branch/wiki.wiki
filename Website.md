@@ -39,7 +39,7 @@ sudo mkdir -p /home/HKN && sudo chmown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo service mongod restart
 sudo chmod 777 /var/log/mongodb/mongod.log
-sudo chmod 777 <db_dir>
+sudo chmod 777 db
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
 # Configure Firewall
