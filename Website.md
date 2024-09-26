@@ -1,0 +1,33 @@
+# IEEE UNT Website Wiki
+
+#### Repository
+
+- https://github.com/IEEE-UNT-Student-Branch/website
+
+## Step‐by‐Step Instructions
+
+#### Version Control Table
+
+| Software | Package Name | Version |
+| ------------- | ------------- | ------------- |
+| Ubuntu | `N/A` | `20.04` |
+| Node.js | `node` | `v16.20.2` |
+| MongoDB | `mongodb-org` | `v16.20.2` |
+
+
+#### Install dependencies
+
+Install everything
+
+```sh
+sudo apt-get install -y gnupg curl
+sudo apt update -y && sudo apt upgrade -y
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \
+   sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg \
+   --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu focal/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+nvm install 16.20.2
+nvm use 16.20.2
+sudo apt install pm2 nginx certbot python3-certbot-nginx mongodb-org
+```
