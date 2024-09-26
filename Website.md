@@ -30,5 +30,6 @@ echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gp
 nvm install 16.20.2
 source ~/.bashrc
 nvm use 16.20.2
-sudo apt install pm2 nginx certbot python3-certbot-nginx mongodb-org
+npm i -g pm2
+sudo apt install nginx certbot python3-certbot-nginx mongodb-org
 ```
