@@ -39,7 +39,7 @@ sudo reboot
 ```sh
 sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
-sudo service mongod restart
+sudo systemctl start mongod
 sudo chmod 777 /var/log/mongodb/mongod.log
 sudo chmod 777 db
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
