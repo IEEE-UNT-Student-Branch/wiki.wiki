@@ -42,7 +42,9 @@ sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo chmod 777 /var/log/mongodb
 sudo chmod 777 db
-sudo systemctl restart mongod        # When in doubt, stop and start mongod again
+sudo systemctl restart mongod        
+# When in doubt, stop and start mongod again
+# sudo systemctl stop mongod && sudo systemctl start mongod
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
