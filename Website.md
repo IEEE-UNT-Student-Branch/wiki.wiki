@@ -39,6 +39,7 @@ sudo reboot
 sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo chmod 777 /var/log/mongodb
+touch /var/log/mongodb/mongod.log
 sudo chmod 777 db
 sudo systemctl stop mongod        # Somehow not the same as `sudo systemctl restart mongod`
 sudo systemctl start mongod
