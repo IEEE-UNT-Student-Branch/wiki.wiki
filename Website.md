@@ -30,7 +30,6 @@ nvm install 16.20.2
 nvm use 16.20.2
 npm i -g pm2
 sudo apt install -y nginx certbot python3-certbot-nginx mongodb-org
-sudo systemctl start mongod
 sudo reboot
 ```
 
@@ -42,9 +41,8 @@ sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo chmod 777 /var/log/mongodb
 sudo chmod 777 db
-sudo systemctl restart mongod        
-# When in doubt, stop and start mongod again
-# sudo systemctl stop mongod && sudo systemctl start mongod
+sudo systemctl stop mongod        # Somehow not the same as `sudo systemctl restart mongod`
+sudo systemctl start mongod
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
