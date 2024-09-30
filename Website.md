@@ -37,7 +37,7 @@ sudo reboot
 #### Setup Server
 
 ```sh
-sudo mkdir -p /home/HKN && sudo chmown $USER /home/HKN && cd /home/HKN
+sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo service mongod restart
 sudo chmod 777 /var/log/mongodb/mongod.log
