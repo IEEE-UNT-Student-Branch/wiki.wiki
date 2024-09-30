@@ -37,6 +37,7 @@ sudo reboot
 #### Setup Server
 
 ```sh
+# https://stackoverflow.com/questions/26305279/dont-want-to-have-to-start-mongod-with-sudo-mongod
 sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
 mkdir db && sudo chown -R mongodb:mongodb db
 sudo systemctl start mongod
