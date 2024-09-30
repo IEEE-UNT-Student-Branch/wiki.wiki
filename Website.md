@@ -41,8 +41,7 @@ mkdir db && sudo chown -R mongodb:mongodb db
 sudo chmod 777 db
 sudo chmod 777 /var/log/mongodb
 touch /var/log/mongodb/mongod.log
-sudo systemctl stop mongod        # Somehow not the same as `sudo systemctl restart mongod`
-sudo systemctl start mongod
+sudo systemctl restart mongod        # When in doubt, `sudo systemctl stop mongod && sudo systemctl start mongod`
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
