@@ -51,13 +51,13 @@ sudo reboot
     git clone git@github.com:IEEE-UNT-Student-Branch/website.git
     cd website/nginx-setup
     # sudo certbot --nginx -d localhost
-    sudo nginx -t
 
     # Link NGINX config files
     sudo ln -s /home/HKN/website/nginx-setup/localhost /etc/nginx/sites-available
     sudo ln -s /home/HKN/website/nginx-setup/localhost /etc/nginx/sites-enabled
     sudo unlink /etc/nginx/sites-enabled/default
     sudo nginx -s reload
+    sudo nginx -t
 
     # Install Node Modules
     cd ../server
@@ -85,13 +85,13 @@ sudo reboot
     git clone git@github.com:IEEE-UNT-Student-Branch/website.git
     cd website/nginx-setup
     sudo certbot --nginx -d ieeeunt.org
-    sudo nginx -t
 
     # Link NGINX config files
     sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-available
     sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-enabled
     sudo unlink /etc/nginx/sites-enabled/default
     sudo nginx -s reload
+    sudo nginx -t
 
     # Install Node Modules
     cd ../server
