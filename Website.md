@@ -33,7 +33,7 @@ sudo apt install -y nginx certbot python3-certbot-nginx mongodb-org
 sudo reboot
 ```
 
-#### Setup Server
+#### Setup Server Files
 
 ```sh
 sudo mkdir -p /home/HKN && sudo chown $USER /home/HKN && cd /home/HKN
@@ -43,13 +43,40 @@ sudo chmod 777 /var/log/mongodb
 touch /var/log/mongodb/mongod.log
 sudo systemctl restart mongod        # When in doubt, `sudo systemctl stop mongod && sudo systemctl start mongod`
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
-git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 
 # Configure Firewall
-sudo apt install nginx
 sudo ufw enable
 sudo ufw allow 'Nginx HTTP'
 sudo ufw allow 'Nginx HTTPS'
 
+# Setup file repository
+cd /home/HKN
+git clone git@github.com:IEEE-UNT-Student-Branch/website.git
+cd website/nginx-setup
+sudo certbot --nginx -d ieeeunt.org
 
+# Link NGINX config files
+sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-available
+sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-enabled
+
+# Install Node Modules
+cd ../server
+npm install
+```
+
+#### Run Server
+
+```sh
+# Start a process in terminal (for debugging)
+node main.js
+
+# Start a daemon process in the background (deployment)
+pm2 start main.js
+```
+
+#### Stop Server
+
+```sh
+# Stop all daemon processes
+pm2 kill
 ```
