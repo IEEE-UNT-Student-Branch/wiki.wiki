@@ -59,6 +59,7 @@ sudo nginx -t
 # Link NGINX config files
 sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-available
 sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-enabled
+sudo unlink /etc/nginx/sites-enabled/default
 
 # Install Node Modules
 cd ../server
