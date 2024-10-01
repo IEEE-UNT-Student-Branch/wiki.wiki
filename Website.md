@@ -54,6 +54,7 @@ cd /home/HKN
 git clone git@github.com:IEEE-UNT-Student-Branch/website.git
 cd website/nginx-setup
 sudo certbot --nginx -d ieeeunt.org
+sudo nginx -t
 
 # Link NGINX config files
 sudo ln -s /home/HKN/website/nginx-setup/ieeeunt.org /etc/nginx/sites-available
