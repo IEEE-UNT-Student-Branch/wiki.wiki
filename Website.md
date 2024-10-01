@@ -30,6 +30,11 @@ nvm install 16.20.2
 nvm use 16.20.2
 npm i -g pm2
 sudo apt install -y nginx certbot python3-certbot-nginx mongodb-org
+
+sudo ufw enable        # Configure firewall
+sudo ufw allow 'Nginx HTTP'
+sudo ufw allow 'Nginx HTTPS'
+
 sudo reboot
 ```
 
@@ -43,11 +48,6 @@ sudo chmod 777 /var/log/mongodb
 touch /var/log/mongodb/mongod.log
 sudo systemctl restart mongod        # When in doubt, `sudo systemctl stop mongod && sudo systemctl start mongod`
 mongod --fork --logpath /var/log/mongodb/mongod.log --dbpath db
-
-# Configure Firewall
-sudo ufw enable
-sudo ufw allow 'Nginx HTTP'
-sudo ufw allow 'Nginx HTTPS'
 
 # Setup file repository
 cd /home/HKN
