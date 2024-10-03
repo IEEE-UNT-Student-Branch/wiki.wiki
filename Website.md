@@ -101,8 +101,11 @@ sudo reboot
 #### Run Server
 
 ```sh
-# Start a process in terminal (for debugging)
+# Start a process in terminal
 node main.js
+
+# Start a process w/ dev tag (opens the https://ieeeunt.org/server/devlogin endpoint)
+node main.js --dev
 
 # Start a daemon process in the background (deployment)
 pm2 start main.js
