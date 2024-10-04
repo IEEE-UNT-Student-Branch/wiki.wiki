@@ -12,7 +12,7 @@
 | ------------- | ------------- | ------------- |
 | Ubuntu | `N/A` | `20.04` |
 | Node.js | `node` | `v16.20.2` |
-| MongoDB | `mongodb-org` | `7.0.x` |
+| MongoDB | `mongodb-org` | `7.0.14` |
 
 
 #### Install Dependencies
